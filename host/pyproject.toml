@@ -19,4 +19,4 @@ dependencies = [
 gaze = "gaze.__main__:main"
 
 [tool.setuptools]
-packages = ["gaze", "game"]
+packages = ["gaze", "game", "game.dungeon"]

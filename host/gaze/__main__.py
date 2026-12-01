@@ -79,6 +79,10 @@ def main(argv=None):
     p.add_argument("--config", default=None)
 
     sub.add_parser("game")
+    p = sub.add_parser("dungeon", help="the dungeon game from the demo video (play it with `gaze keys`)")
+    p.add_argument("--fps", type=int, default=15, help="game steps per second (15 = camera rate)")
+    p.add_argument("--scale", type=int, default=4)
+    p.add_argument("--level", default="D")
     sub.add_parser("init-config")
 
     args = ap.parse_args(argv)
@@ -92,6 +96,11 @@ def main(argv=None):
         from game.breakout import main as game_main
 
         return game_main()
+
+    if args.cmd == "dungeon":
+        from game.dungeon.play import main as dungeon_main
+
+        return dungeon_main(["--fps", str(args.fps), "--scale", str(args.scale), "--level", args.level])
 
     if args.cmd in ("monitor", "calibrate", "calibrate-directions", "mouse", "keys", "log"):
         source = make_source(args.source, port=args.port)

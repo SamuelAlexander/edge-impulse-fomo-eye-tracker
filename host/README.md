@@ -39,6 +39,7 @@ python -m gaze mouse --click dwell     # ... dwell only
 python -m gaze calibrate-directions    # look center/left/right/up/down -> directions.json
 python -m gaze keys                    # gaze -> arrow keys, thresholds fitted to your eye
 python -m gaze game                    # bundled Breakout (drive it with keys mode)
+python -m gaze dungeon                 # the dungeon from the demo video (drive it with keys mode)
 python -m gaze init-config             # write gaze_config.json to edit thresholds
 ```
 
