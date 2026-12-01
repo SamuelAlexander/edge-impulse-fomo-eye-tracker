@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Internal working files (not part of the published project)
+PLAN.md
+AGENTS.md
+CLAUDE.md
+NOTES.md
+HANDOFF.md
+SHOTLIST.md
+archive/
+video/
+
+# Per-user calibration written by the host tools
+host/calibration.json
+host/directions.json
+host/calibration.prev.json
+host/directions.prev.json

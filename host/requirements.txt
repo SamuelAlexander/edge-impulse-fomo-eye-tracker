@@ -1,0 +1,5 @@
+numpy>=1.26
+opencv-python>=4.9
+pygame-ce>=2.5  # not "pygame": 2.6.1 has no working font module on Python 3.14
+pynput>=1.7
+pyserial>=3.5
