@@ -14,7 +14,7 @@ I,eye-tracker,1,<img_w>,<img_h>,<labels>
 
 - `1` — protocol version
 - `img_w`,`img_h` — size of the captured image the coordinates live in: the firmware's
-  square capture window (default `240,240`)
+  square capture window (default `224,224`)
 - `labels` — model classes joined with `/`, background first, e.g. `background/iris`
 
 Repeated every `INFO_PERIOD_MS` (2 s) so a host that opens the port after boot still

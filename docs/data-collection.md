@@ -18,7 +18,7 @@ The live tests with the current model also settle two questions for the retrain:
 ## Capture settings must match the firmware
 
 The model only sees what `firmware/main.py` feeds it, so capture the dataset with the
-same settings: **grayscale, QVGA, the same square `WINDOW`** (default 224×224, centered; the hero-video recordings use the same view at 448×448).
+same settings: **grayscale, QVGA, the same square `WINDOW`** (default 224×224, centered). Stay at QVGA: on the Nicla's sensor, VGA is a tighter crop, so a VGA window shows the iris about twice as large as the model expects.
 In OpenMV IDE, run this while capturing with Tools → Dataset Editor:
 
 ```python
