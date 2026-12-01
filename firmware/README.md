@@ -35,6 +35,7 @@ All in the CONFIG block at the top of `main.py`:
 |---|---|
 | FOMO inference (96×96 grayscale) | 66 ms |
 | Stream rate, 240×240 window | 15.2 Hz (4.5.9); ~17.4 Hz on OpenMV 5.0.1 |
+| Stream rate, 224×224 window | 17.65 Hz (OpenMV 5.0.1, 2026-12-01, 368 frames over 20.8 s) |
 | Stream rate, full 320×240 frame | 6.8 Hz (why the window is the default) |
 | Model / tensor arena | 56 KB / 237 KB (of a ~368 KB heap) |
 

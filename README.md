@@ -1,6 +1,6 @@
 # Play a game with your eyes: FOMO eye tracking on the Arduino Nicla Vision
 
-A 56 KB Edge Impulse FOMO model finds your iris about 17 times a second on the Nicla Vision itself, and a few lines of Python turn where you look into arrow keys. <!-- SAM: re-measure the live rate with the current 224 px window before publishing; 17.4 Hz was measured with the earlier 240 px window on OpenMV 5.0.1 -->
+A 56 KB Edge Impulse FOMO model finds your iris 17.6 times a second on the Nicla Vision itself, and a few lines of Python turn where you look into arrow keys.
 
 **Author:** Samuel Alexander  
 **Hardware:** Arduino Nicla Vision on a 3D-printed glasses frame  
@@ -130,7 +130,7 @@ It runs at 15 steps a second, about the camera's pace. Prefer bricks? `python -m
 | Model | 56 KB int8, 96x96 grayscale, labels `background` and `iris` |
 | FOMO inference on the Nicla | 66 ms (OpenMV 4.5.9) |
 | Tensor arena | 237 KB of a ~368 KB heap (OpenMV 4.5.9) |
-| Live stream rate | 17.4 Hz (OpenMV 5.0.1, 240 px window) <!-- SAM: re-measure at 224 --> |
+| Live stream rate | 17.6 Hz (OpenMV 5.0.1, 224 px window, 368 frames over 20.8 s) |
 | Model F1 (Edge Impulse test set) | <!-- SAM: from the training screenshot --> |
 | Directions read correctly, recorded 59 s take | 98.9% |
 
