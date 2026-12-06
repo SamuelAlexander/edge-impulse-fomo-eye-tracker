@@ -705,8 +705,8 @@ class Encounter:
                 self.beat(game, f"{m.kind} dissolves in daylight")
 
 
-def staging_for(level, monsters=True):
-    """Kept name: the renderer's Session asks for the level's encounter."""
+def encounter_for(level, monsters=True):
+    """The level's encounter (its monsters and the celebration timing), for the renderer."""
     return Encounter(level, monsters)
 
 
@@ -721,7 +721,7 @@ def run_logic(level, held, monsters=True, tail=600):
     """Headless game + monsters (no rendering), same order as dungeon.Session."""
     from .engine import Game
     g = Game(level)
-    s = staging_for(level, monsters)
+    s = encounter_for(level, monsters)
     t_cel = 0
     gr, gc = level.gate
     for i in range(len(held) + tail):

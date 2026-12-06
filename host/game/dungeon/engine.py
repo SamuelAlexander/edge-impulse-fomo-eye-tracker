@@ -18,7 +18,7 @@ import numpy as np
 from . import art
 from .art import TILE
 from .level import DIRS
-from .monsters import EXIT_DRIFT, FLOOD_FRAMES, flood_radius, monster_sprite, staging_for
+from .monsters import EXIT_DRIFT, FLOOD_FRAMES, flood_radius, monster_sprite, encounter_for
 
 HUD_H = 16
 SPEED_PX = 2            # px per game step (8 steps per 16 px tile)
@@ -768,7 +768,7 @@ class Session:
     `events` holds (frame, sound) pairs for sfx.mix_events, including the win fanfare.
     """
 
-    # the celebration starts when the staging says so (after the portcullis slams on the
+    # the celebration starts when the encounter says so (after the portcullis slams on the
     # warden; 6 frames into the exit without monsters) and runs FLOOD_FRAMES
 
     def __init__(self, level, held, theme="crypt", light="dither", ambient=None, monsters=True):
@@ -776,7 +776,7 @@ class Session:
         self.held = list(held)
         self.game = Game(level)
         self.rend = Renderer(level, theme, light, ambient=ambient)
-        self.staging = staging_for(level, monsters)
+        self.encounter = encounter_for(level, monsters)
         self.events = []
         self.won_at = None
 
@@ -784,7 +784,7 @@ class Session:
         g, rend = self.game, self.rend
         confetti, t_cel = None, 0
         i = 0
-        st = self.staging
+        st = self.encounter
         while True:
             held = self.held[i] if i < len(self.held) else None
             g.step(held)
